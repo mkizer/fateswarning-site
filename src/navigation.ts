@@ -63,7 +63,7 @@ export const footerData = {
     { ariaLabel: 'Facebook', icon: 'tabler:brand-facebook', href: 'https://www.facebook.com/FatesWarning' },
     { ariaLabel: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/fateswarningofficial/' },
     { ariaLabel: 'X (Twitter)', icon: 'tabler:brand-x', href: 'https://x.com/fateswarning' },
-    { ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: 'https://www.youtube.com/user/FatesWarningOfficial' },
+    { ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: 'https://youtube.com/fateswarningvideos' },
     { ariaLabel: 'Metal Blade Records', icon: 'tabler:disc', href: 'https://www.metalblade.com/fateswarning/' },
     { ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml'), target: '_self' },
   ],
