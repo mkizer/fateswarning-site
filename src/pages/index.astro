@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '~/layouts/PageLayout.astro';
 
 import Note from '~/components/widgets/Note.astro';
@@ -6,6 +7,7 @@ import Content from '~/components/widgets/Content.astro';
 import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import YouTubeEmbed from '~/components/common/YouTubeEmbed.astro';
+import bandPortrait from '~/assets/images/band2016_01.jpg';
 
 const metadata = {
   title: 'Fates Warning',
@@ -34,12 +36,6 @@ const metadata = {
         icon: 'tabler:disc',
       },
     ]}
-    image={{
-      src: '~/assets/images/band20182.jpg',
-      alt: 'Fates Warning band portrait',
-      caption: 'Photo by Stephanie Cabral',
-      captionJustification: 'right',
-    }}
   >
     <Fragment slot="content">
       <h1 class="text-3xl font-bold tracking-tight text-[#1c130e] dark:text-[#f6f0e4] sm:text-4xl mb-2 font-heading">
@@ -48,10 +44,69 @@ const metadata = {
       <p class="text-muted">Official Website — News, Discography, Tour Archive, Videos & Media</p>
     </Fragment>
 
+    <Fragment slot="image">
+      <button
+        type="button"
+        onclick="document.getElementById('band-portrait-dialog').showModal()"
+        aria-label="View full size: Fates Warning band portrait (2016)"
+        class="group relative block w-full aspect-square overflow-hidden rounded-lg border border-slate-300 dark:border-slate-700 bg-[#120d0b] shadow-lg cursor-pointer transition-colors duration-300 hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <Image
+          src={bandPortrait}
+          alt="Fates Warning band portrait (2016)"
+          widths={[400, 768]}
+          sizes="(max-width: 768px) 100vw, 560px"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+          class="mx-auto w-full h-full object-cover object-[50%_28%] brightness-[0.86] sepia-[0.14] contrast-[1.03] transition-all duration-300 ease-out group-hover:brightness-100 group-hover:sepia-0 group-hover:contrast-100 group-hover:scale-[1.01] group-focus-visible:brightness-100 group-focus-visible:sepia-0 group-focus-visible:contrast-100"
+        />
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120d0b]/55 via-[#18110e]/25 to-[#261d17]/20 transition-opacity duration-300 ease-out group-hover:opacity-0 group-focus-visible:opacity-0"
+        ></span>
+      </button>
+      <p class="text-xs text-muted mt-1.5 px-1 font-medium tracking-tight text-right">Photo by Stephanie Cabral</p>
+    </Fragment>
+
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-[#f7f3ea]/75 dark:bg-[#18110e]/75"></div>
     </Fragment>
   </Content>
+
+  <!-- Native Accessible Lightbox Dialog for Band Portrait -->
+  <dialog
+    id="band-portrait-dialog"
+    class="fixed inset-0 z-50 p-0 m-auto bg-transparent backdrop:bg-black/85 backdrop:backdrop-blur-sm max-w-[90vw] max-h-[90vh] rounded-lg overflow-hidden focus:outline-none"
+    onclick="this.close()"
+  >
+    <form method="dialog" class="relative flex flex-col justify-between max-h-[90vh]">
+      <button
+        type="submit"
+        aria-label="Close image preview"
+        class="absolute top-4 right-4 z-50 bg-black/75 text-[#f6f0e4] hover:bg-black w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d9a441]"
+      >
+        ✕
+      </button>
+      <Image
+        src={bandPortrait}
+        alt="Fates Warning band portrait (2016)"
+        width={1400}
+        class="max-w-full max-h-[75vh] object-contain mx-auto bg-black"
+      />
+      <div
+        class="w-full bg-[#120d0b]/95 backdrop-blur-md p-4 text-center border-t border-[#d9a441]/25 text-[#f6f0e4]"
+        onclick="arguments[0]?.stopPropagation()"
+      >
+        <p class="text-sm font-semibold text-[#f6f0e4]">
+          <span>Credit: <span>Stephanie Cabral</span></span>
+          <span class="mx-2 text-[#bdb09b]">•</span>
+          <span class="text-[#d6cbb8]">2016</span>
+        </p>
+        <p class="mt-1 text-xs text-[#d6cbb8] max-w-xl mx-auto">Fates Warning band portrait (2016)</p>
+      </div>
+    </form>
+  </dialog>
 
   <!-- Note Widget ******************* -->
 
@@ -126,3 +181,19 @@ const metadata = {
     <Fragment slot="subtitle">Available now on CD, Vinyl, and Digital platforms via Metal Blade Records</Fragment>
   </CallToAction>
 </Layout>
+
+<style>
+  dialog[open] {
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style>
