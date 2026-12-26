@@ -5,24 +5,46 @@ import ContactUs from '~/components/widgets/Contact.astro';
 
 const metadata = {
   title: 'Contact',
+  description: 'Contact Fates Warning or connect via official social media channels.',
 };
+
+const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 ---
 
 <Layout metadata={metadata}>
   <!-- HeroText Widget ******************* -->
 
-  <HeroText tagline="Tuesday The Sky" title="Contact" />
+  <HeroText tagline="Fates Warning" title="Contact" />
+
+  {
+    !web3FormsKey && (
+      <div class="max-w-xl mx-auto px-4 mb-6">
+        <div
+          role="status"
+          class="rounded-lg border border-accent/40 bg-surface/95 p-4 text-sm text-default text-center"
+        >
+          <strong>Contact form setup pending:</strong> Set{' '}
+          <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs">PUBLIC_WEB3FORMS_ACCESS_KEY</code>{' '}
+          in your environment variables (see <code class="text-xs">.env.example</code>) to enable live submissions.
+        </div>
+      </div>
+    )
+  }
 
   <ContactUs
     id="form"
     title="Drop us a message..."
-    subtitle="or find us via the social media links below"
+    subtitle="or connect with Fates Warning via the social media links below"
     action="https://api.web3forms.com/submit"
     method="POST"
     hiddenInputs={[
       {
         name: 'access_key',
-        value: 'cae42edc-bb5d-4d81-982f-fed8754c652d',
+        value: web3FormsKey,
+      },
+      {
+        name: 'subject',
+        value: 'New message from fateswarning.com',
       },
       {
         name: 'redirect',

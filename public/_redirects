@@ -1,0 +1,15 @@
+# Cloudflare Pages / Static Host Redirect Rules (WordPress Migration Stub)
+# Format: <source-path> <destination-path> [status-code]
+# Uncomment and customize as legacy WordPress URLs are audited and migrated.
+
+# WordPress RSS feed compatibility
+/feed /rss.xml 301
+/feed/ /rss.xml 301
+
+# Common legacy WordPress section paths (uncomment / adjust during migration)
+# /biography /bio 301
+# /discography /music 301
+# /tour-dates /tour 301
+# /tour-history /tour#tour-history 301
+# /gallery /images 301
+# /photos /images 301

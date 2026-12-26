@@ -4,89 +4,39 @@ import YouTubeEmbed from '~/components/common/YouTubeEmbed.astro';
 import { Icon } from 'astro-icon/components';
 
 const metadata = {
-  title: 'Videos | Tuesday The Sky',
-  description: 'Official music videos and visualizers for Tuesday The Sky',
+  title: 'Videos',
+  description: 'Official music videos, lyric videos, and visualizers from Fates Warning.',
 };
 
 const videos = [
   {
-    title: `"Indoor Enthusiast" (Full Album Stream)`,
-    album: 'Indoor Enthusiast (2025)',
-    videoId: 'cqol-jxZYsE',
+    title: `"Scars" (Official Video)`,
+    album: 'Long Day Good Night (2020)',
+    videoId: 'tUPJXrMV4W0',
     notes: [
-      `Full album stream for "Indoor Enthusiast", the third studio album from Tuesday The Sky.`,
-      `All music written, performed, and produced by Jim Matheos.`,
-      `Cover artwork and visual aesthetic created by Simon Ward (<a href="https://identity-media.co.uk/" target="_blank" rel="noopener noreferrer">identity-media.co.uk</a>).`,
+      `"Scars" is the lead single from Fates Warning's thirteenth studio album, "Long Day Good Night".`,
+      `Lineup: Ray Alder (Vocals), Jim Matheos (Guitars), Joey Vera (Bass), Bobby Jarzombek (Drums).`,
+      `Cover artwork for "Long Day Good Night" by <a href="https://www.patrickatkins.co.uk/" target="_blank" rel="noopener noreferrer">Patrick Atkins</a>.`,
       `Released by Metal Blade Records.`,
     ],
   },
   {
-    title: `"The Nearest Exit May Be Behind You" (Official Video)`,
-    album: 'Indoor Enthusiast (2025)',
-    videoId: 'fIJgt9gdNak',
+    title: `"Begin Again" (Official Video)`,
+    album: 'Long Day Good Night (2020)',
+    videoId: 'H1aAkjEDpBc',
     notes: [
-      `"The Nearest Exit May Be Behind You" is the first single from "Indoor Enthusiast", the third studio album from Tuesday The Sky.`,
-      `All music written, performed, and produced by Jim Matheos.`,
-      `Cover artwork and visual aesthetic created by Simon Ward (<a href="https://identity-media.co.uk/" target="_blank" rel="noopener noreferrer">identity-media.co.uk</a>).`,
+      `Official video for "Begin Again," taken from Fates Warning's album "Long Day Good Night" (2020).`,
+      `Lineup: Ray Alder (Vocals), Jim Matheos (Guitars), Joey Vera (Bass), Bobby Jarzombek (Drums).`,
       `Released by Metal Blade Records.`,
     ],
   },
   {
-    title: `"The Blurred Horizon" (Official Video)`,
-    album: 'The Blurred Horizon (2021)',
-    videoId: 'nCvoLfPc6sI',
+    title: `"Seven Stars" (Official Video)`,
+    album: 'Theories of Flight (2016)',
+    videoId: '0hguUU-VYug',
     notes: [
-      `"The Blurred Horizon" is the second single off Tuesday The Sky's second full-length album, "The Blurred Horizon".`,
-      `Personnel: Jim Matheos (Guitars, Synthesizers, Bass, Programming), Gavin Harrison (Drums).`,
-      `Released by Metal Blade Records.`,
-    ],
-  },
-  {
-    title: `"Hypneurotic" (Official Video)`,
-    album: 'The Blurred Horizon (2021)',
-    videoId: 'QnwJl9QPyx0',
-    notes: [
-      `"Hypneurotic" is the lead single and centerpiece off Tuesday The Sky's second full-length album, "The Blurred Horizon".`,
-      `While predominantly the work of Matheos, he is not the sole performer on the record, enlisting the help of other musicians where necessary. "It's primarily a solo project, but with the idea of having different guests on each record to help fill it out and, hopefully, give each one a slightly different sound. With the first record, there was Anna Lynne Williams on vocals for a couple of songs, and Lloyd Hanney of God Is An Astronaut on drums. For this one, the live drums on five tracks were handled by Gavin Harrison of The Pineapple Thief, King Crimson, and Porcupine Tree. He's my absolute favorite drummer, so he was the first person I thought of when I decided that some of the songs could benefit from real drums. I originally was thinking of just one or two songs, but once I heard how good he made them sound, I kept asking him do more, which, thankfully, he agreed to. His playing added a whole new dimension to the songs, particularly on 'Hypneurotic', where he plays two different full drum kit takes, panned left and right, to achieve a kind of 'double drummer' effect."`,
-      `Personnel: Jim Matheos (Guitars, Synthesizers, Bass, Programming), Gavin Harrison (Drums).`,
-      `Released by Metal Blade Records.`,
-    ],
-  },
-  {
-    title: `"Vortex Street" (Official Video)`,
-    album: 'Drift (2017)',
-    videoId: 'rWIq6Wul8Fw',
-    notes: [
-      `Taken from the album "Drift" (2017)`,
-      `Jim Matheos - guitars and bass`,
-      `Lloyd Hanney - drums`,
-      `Anna-Lynne Williams - vocals`,
-      `Written by Jim Matheos.`,
-      `Released by InsideOutMusic.`,
-    ],
-  },
-  {
-    title: `"It Comes in Waves" (Instrumental Playthrough)`,
-    album: 'Drift (2017)',
-    videoId: 'Lq85M8O2IgA',
-    notes: [
-      `Taken from the album "Drift" (2017)`,
-      `Jim Matheos - guitars and bass`,
-      `Lloyd Hanney - drums`,
-      `Kevin Moore - keyboards`,
-      `Written by Jim Matheos.`,
-      `Released by InsideOutMusic.`,
-    ],
-  },
-  {
-    title: `"Today The Sky" (Album Track)`,
-    album: 'Drift (2017)',
-    videoId: 'XITon_EBATA',
-    notes: [
-      `Taken from the album "Drift" (2017)`,
-      `Jim Matheos - guitars and bass`,
-      `Lloyd Hanney - drums`,
-      `Written by Jim Matheos.`,
+      `Official video for "Seven Stars," taken from Fates Warning's twelfth studio album, "Theories of Flight" (2016).`,
+      `Lineup: Ray Alder (Vocals), Jim Matheos (Guitars), Joey Vera (Bass), Bobby Jarzombek (Drums).`,
       `Released by InsideOutMusic.`,
     ],
   },
@@ -96,38 +46,41 @@ const videos = [
 <Layout metadata={metadata}>
   <section class="max-w-6xl mx-auto px-4 py-12">
     <div class="text-center mb-12">
-      <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">Videos</h1>
-      <p class="mt-4 text-lg text-neutral-400 font-medium">Official Music Videos & Visualizers</p>
+      <p class="text-sm font-bold uppercase tracking-widest text-accent">Fates Warning</p>
+      <h1 class="mt-1 text-4xl font-bold tracking-tight text-[#1c130e] dark:text-[#f6f0e4] sm:text-5xl font-heading">
+        Videos
+      </h1>
+      <p class="mt-4 text-lg text-muted font-medium">Official Music Videos & Visualizers</p>
     </div>
 
-    <div class="space-y-12">
+    <div class="space-y-10">
       {
         videos.map((video) => (
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch border border-neutral-800 bg-neutral-900/30 rounded-xl p-4 sm:p-6 shadow-lg">
-            {/* Left Column: YouTube Facade (Click-to-Play via custom YouTubeEmbed) */}
-            <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-neutral-800 bg-black">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch border border-slate-300 dark:border-slate-700 bg-surface/95 rounded-xl p-4 sm:p-6 shadow-lg">
+            {/* Left Column: YouTube Facade (Click-to-Play via YouTubeEmbed) */}
+            <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-slate-300 dark:border-slate-700 bg-black">
               <YouTubeEmbed id={video.videoId} title={video.title} class="w-full h-full" />
             </div>
 
             {/* Right Column: Scrollable Notes Section matching video height */}
-            <div class="flex flex-col h-full max-h-[300px] md:max-h-none overflow-hidden rounded-lg border border-neutral-800/80 bg-neutral-900/60 p-5">
-              <div class="mb-3 border-b border-neutral-800 pb-3 flex flex-wrap items-start justify-between gap-2">
+            <div class="flex flex-col h-full max-h-[300px] md:max-h-none overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-page/80 p-5">
+              <div class="mb-3 border-b border-slate-200 dark:border-slate-800 pb-3 flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h2 class="text-xl font-bold text-white">{video.title}</h2>
-                  <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">{video.album}</span>
+                  <h2 class="text-xl font-bold font-heading text-[#1c130e] dark:text-[#f6f0e4]">{video.title}</h2>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-muted">{video.album}</span>
                 </div>
                 <a
                   href={`https://www.youtube.com/watch?v=${video.videoId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-red-300 hover:text-white bg-red-600/20 hover:bg-red-600 rounded-md border border-red-500/30 transition-all duration-150 shrink-0"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#9e241c] hover:bg-[#7a3e12] rounded-md transition-colors duration-150 shrink-0"
                 >
-                  <Icon name="tabler:brand-youtube" class="w-4 h-4 text-red-500 hover:text-white" />
+                  <Icon name="tabler:brand-youtube" class="w-4 h-4" />
                   <span>Watch on YouTube</span>
-                  <Icon name="tabler:external-link" class="w-3 h-3 opacity-70" />
+                  <Icon name="tabler:external-link" class="w-3 h-3 opacity-85" />
                 </a>
               </div>
-              <div class="overflow-y-auto flex-1 pr-2 text-sm text-neutral-300 space-y-3 custom-scrollbar [&_a]:text-accent [&_a]:underline hover:[&_a]:text-white">
+              <div class="overflow-y-auto flex-1 pr-2 text-sm text-default space-y-3 custom-scrollbar [&_a]:text-primary [&_a]:underline hover:[&_a]:opacity-80">
                 {video.notes.map((paragraph) => (
                   <p class="leading-relaxed" set:html={paragraph} />
                 ))}
@@ -145,14 +98,14 @@ const videos = [
     width: 6px;
   }
   .custom-scrollbar::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgb(128 110 90 / 12%);
     border-radius: 3px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgb(128 110 90 / 35%);
     border-radius: 3px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.4);
+    background: rgb(128 110 90 / 55%);
   }
 </style>

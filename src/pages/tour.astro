@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import UpcomingDates from '~/components/tour/UpcomingDates.astro';
+import TourHistoryArchive from '~/components/tour/TourHistoryArchive.astro';
+
+const metadata = {
+  title: 'Tour',
+  description: 'Upcoming Fates Warning live dates and complete historical tour archive.',
+};
+
+const upcomingEntries = await getCollection('tourUpcoming');
+const historyEntries = await getCollection('tourHistory');
+
+const upcomingShows = upcomingEntries.map((entry) => entry.data);
+const historicalShows = historyEntries.map((entry) => entry.data);
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Fates Warning Live"
+    title="Tour Dates & History"
+    subtitle="Upcoming concert announcements and the complete multi-decade Fates Warning live performance archive."
+  />
+
+  <UpcomingDates shows={upcomingShows} />
+
+  <TourHistoryArchive shows={historicalShows} />
+</Layout>

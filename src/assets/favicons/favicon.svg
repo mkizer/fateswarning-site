@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#121316"/>
-  <!-- Pentagonal house outline from Indoor Enthusiast cover -->
-  <polygon points="32,10 52,25 52,54 12,54 12,25" fill="none" stroke="#d62a26" stroke-width="3" stroke-linejoin="round"/>
-  <!-- Crisp TTS Monogram -->
-  <text x="32" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#f3f4f6" text-anchor="middle" letter-spacing="1.5">TTS</text>
+  <rect width="64" height="64" rx="14" fill="#120D0B"/>
+  <!-- Geometric accent lines inspired by the Long Day Good Night wordmark -->
+  <line x1="10" y1="14" x2="54" y2="14" stroke="#D9A441" stroke-width="1.5" stroke-opacity="0.55"/>
+  <line x1="10" y1="50" x2="54" y2="50" stroke="#9E241C" stroke-width="2"/>
+  <circle cx="50" cy="18" r="3" fill="#B52B24"/>
+  <!-- Crisp FW Monogram -->
+  <text x="32" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#F6F0E4" text-anchor="middle" letter-spacing="1.5">FW</text>
 </svg>

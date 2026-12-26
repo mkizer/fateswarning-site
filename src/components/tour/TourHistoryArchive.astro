@@ -1,0 +1,230 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  shows: CollectionEntry<'tourHistory'>['data'][];
+}
+
+const { shows = [] } = Astro.props;
+
+const sortedShows = [...shows].sort((a, b) => b.date.localeCompare(a.date));
+const hasSampleData = sortedShows.some((s) => s.isSample);
+const uniqueEras = Array.from(new Set(sortedShows.map((s) => s.era)));
+const uniqueYears = Array.from(new Set(sortedShows.map((s) => s.year))).sort((a, b) => b - a);
+---
+
+<section id="tour-history" aria-labelledby="tour-history-heading" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+  <div
+    class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6 border-b border-slate-300 dark:border-slate-700 pb-4"
+  >
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-accent">Complete Archive (1984–Present)</p>
+      <h2
+        id="tour-history-heading"
+        class="text-2xl sm:text-3xl font-bold tracking-tight font-heading text-[#1c130e] dark:text-[#f6f0e4]"
+      >
+        Tour History
+      </h2>
+    </div>
+    {
+      hasSampleData && (
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-accent/15 text-accent border border-accent/30 self-start sm:self-auto">
+          <Icon name="tabler:database-import" class="w-4 h-4" />
+          Archive Skeleton — Full History to Be Imported into src/data/tour/history.json
+        </span>
+      )
+    }
+  </div>
+
+  <p class="text-default mb-6 max-w-3xl">
+    Fates Warning's complete live performance archive spanning more than four decades of touring worldwide is being
+    migrated from the legacy website. Use the search and filters below to browse by era, year, city, country, or venue.
+  </p>
+
+  <!-- Progressive-Enhancement Filter Controls -->
+  <div
+    class="rounded-xl border border-slate-300 dark:border-slate-700 bg-surface/95 p-4 sm:p-5 mb-6 shadow-sm"
+    data-tour-history-root
+  >
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+      <div class="md:col-span-5">
+        <label for="tour-search" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+          Search City, Venue, Country, or Tour
+        </label>
+        <div class="relative">
+          <Icon
+            name="tabler:search"
+            class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+          />
+          <input
+            id="tour-search"
+            type="search"
+            placeholder="e.g. Athens, Hartford, Patronaat, Parallels..."
+            class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-page text-default placeholder:text-muted pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+        </div>
+      </div>
+
+      <div class="md:col-span-4">
+        <label for="tour-era" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+          Album Era
+        </label>
+        <select
+          id="tour-era"
+          class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-page text-default px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          <option value="">All Eras ({uniqueEras.length})</option>
+          {uniqueEras.map((era) => <option value={era}>{era}</option>)}
+        </select>
+      </div>
+
+      <div class="md:col-span-2">
+        <label for="tour-year" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+          Year
+        </label>
+        <select
+          id="tour-year"
+          class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-page text-default px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          <option value="">All Years</option>
+          {uniqueYears.map((year) => <option value={String(year)}>{year}</option>)}
+        </select>
+      </div>
+
+      <div class="md:col-span-1">
+        <button
+          id="tour-reset"
+          type="button"
+          class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-page hover:bg-slate-200 dark:hover:bg-slate-800 text-default px-3 py-2 text-sm font-medium transition-colors cursor-pointer"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-3 flex items-center justify-between text-xs text-muted">
+      <p id="tour-count" aria-live="polite">
+        Showing <strong class="text-default">{sortedShows.length}</strong> of{' '}
+        <strong class="text-default">{sortedShows.length}</strong> archived shows
+      </p>
+    </div>
+
+    <!-- Responsive History Table -->
+    <div class="mt-4 overflow-x-auto rounded-lg border border-slate-300 dark:border-slate-700">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead
+          class="bg-slate-100 dark:bg-slate-900 text-xs uppercase tracking-wider text-muted border-b border-slate-300 dark:border-slate-700"
+        >
+          <tr>
+            <th scope="col" class="py-3 px-4 font-semibold">Date</th>
+            <th scope="col" class="py-3 px-4 font-semibold">Location</th>
+            <th scope="col" class="py-3 px-4 font-semibold">Venue</th>
+            <th scope="col" class="py-3 px-4 font-semibold">Tour / Era</th>
+          </tr>
+        </thead>
+        <tbody id="tour-history-body" class="divide-y divide-slate-200 dark:divide-slate-800">
+          {
+            sortedShows.map((show) => {
+              const location = [show.city, show.region, show.country].filter(Boolean).join(', ');
+              const searchIndex = [
+                show.date,
+                String(show.year),
+                show.era,
+                show.city,
+                show.region,
+                show.country,
+                show.venue,
+                show.tourName,
+                show.notes,
+              ]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase();
+
+              return (
+                <tr
+                  data-tour-row
+                  data-year={String(show.year)}
+                  data-era={show.era}
+                  data-search={searchIndex}
+                  class="hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition-colors"
+                >
+                  <td class="py-3.5 px-4 font-mono text-xs sm:text-sm whitespace-nowrap text-default font-medium">
+                    {show.date}
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold text-[#1c130e] dark:text-[#f6f0e4]">{location}</td>
+                  <td class="py-3.5 px-4 text-default">
+                    <div>{show.venue}</div>
+                    {show.notes && <div class="text-xs text-muted mt-0.5">{show.notes}</div>}
+                  </td>
+                  <td class="py-3.5 px-4 text-default">
+                    <div>{show.tourName || show.era}</div>
+                    {show.tourName && <div class="text-xs text-muted">{show.era}</div>}
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p id="tour-empty-filter" class="hidden text-center text-sm text-muted py-6">
+      No archived shows match your current search or filter criteria.
+    </p>
+  </div>
+</section>
+
+<script>
+  function initTourHistoryFilters() {
+    const root = document.querySelector('[data-tour-history-root]');
+    if (!root || root.getAttribute('data-initialized') === 'true') return;
+    root.setAttribute('data-initialized', 'true');
+
+    const searchInput = root.querySelector('#tour-search') as HTMLInputElement | null;
+    const eraSelect = root.querySelector('#tour-era') as HTMLSelectElement | null;
+    const yearSelect = root.querySelector('#tour-year') as HTMLSelectElement | null;
+    const resetBtn = root.querySelector('#tour-reset') as HTMLButtonElement | null;
+    const countEl = root.querySelector('#tour-count');
+    const emptyEl = root.querySelector('#tour-empty-filter');
+    const rows = Array.from(root.querySelectorAll('[data-tour-row]')) as HTMLElement[];
+    const total = rows.length;
+
+    const applyFilters = () => {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const era = eraSelect?.value || '';
+      const year = yearSelect?.value || '';
+      let visible = 0;
+
+      for (const row of rows) {
+        const matchesQuery = !q || (row.dataset.search || '').includes(q);
+        const matchesEra = !era || row.dataset.era === era;
+        const matchesYear = !year || row.dataset.year === year;
+        const show = matchesQuery && matchesEra && matchesYear;
+        row.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      }
+
+      if (countEl) {
+        countEl.innerHTML = `Showing <strong class="text-default">${visible}</strong> of <strong class="text-default">${total}</strong> archived shows`;
+      }
+      if (emptyEl) {
+        emptyEl.classList.toggle('hidden', visible > 0);
+      }
+    };
+
+    searchInput?.addEventListener('input', applyFilters);
+    eraSelect?.addEventListener('change', applyFilters);
+    yearSelect?.addEventListener('change', applyFilters);
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      if (eraSelect) eraSelect.value = '';
+      if (yearSelect) yearSelect.value = '';
+      applyFilters();
+    });
+  }
+
+  initTourHistoryFilters();
+  document.addEventListener('astro:after-swap', initTourHistoryFilters);
+</script>

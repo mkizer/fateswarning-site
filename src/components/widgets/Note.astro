@@ -8,16 +8,18 @@ export interface Props {
 }
 
 const {
-  icon = 'tabler:info-square',
+  icon = 'tabler:disc',
   title = await Astro.slots.render('title'),
   description = await Astro.slots.render('description'),
 } = Astro.props;
 ---
 
-<section class="bg-blue-50 dark:bg-slate-800 not-prose">
+<section
+  class="bg-[#efe6d5]/90 dark:bg-[#1b1310]/90 border-y border-[#dcd2c0] dark:border-[#d9a441]/20 not-prose text-default"
+>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-md text-center font-medium">
-    <Icon name={icon} class="w-5 h-5 inline-block align-text-bottom font-bold" />
-    <span class="font-bold" set:html={title} />
+    <Icon name={icon} class="w-5 h-5 inline-block align-text-bottom font-bold text-primary mr-1" />
+    <span class="font-bold text-[#1c130e] dark:text-[#f6f0e4]" set:html={title} />
     <Fragment set:html={description} />
   </div>
 </section>

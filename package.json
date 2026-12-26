@@ -1,7 +1,7 @@
 {
-  "name": "tuesdaythesky-site",
+  "name": "fateswarning-site",
   "version": "1.0.0-beta.63",
-  "description": "AstroWind: A free template using Astro 6 and Tailwind CSS v4. Astro starter theme.",
+  "description": "Official website for Fates Warning, built with Astro v6 and Tailwind CSS v4.",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

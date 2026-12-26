@@ -1,30 +1,30 @@
 site:
-  name: TUESDAY THE SKY
-  site: 'https://tuesdaythesky.com'
+  name: FATES WARNING
+  site: 'https://fateswarning.com'
   base: '/'
   trailingSlash: false
 
-  googleSiteVerificationId: orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M
+  googleSiteVerificationId: null
 
 # Default SEO metadata
 metadata:
   title:
-    default: Tuesday The Sky
-    template: '%s — Tuesday The Sky'
-  description: 'The official website for Tuesday The Sky, featuring Jim Matheos.'
+    default: Fates Warning
+    template: '%s — Fates Warning'
+  description: 'The official website for Fates Warning — progressive metal pioneers since 1982.'
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: Tuesday The Sky
+    site_name: Fates Warning
     images:
-      - url: '~/assets/images/default.png'
-        width: 1200
-        height: 628
+      - url: '~/assets/images/c_ldgn.jpg'
+        width: 700
+        height: 700
     type: website
   twitter:
-    handle: '@TuesdayTheSky'
-    site: '@TuesdayTheSky'
+    handle: '@fateswarning'
+    site: '@fateswarning'
     cardType: summary_large_image
 
 i18n:
@@ -69,4 +69,4 @@ analytics:
       id: null # or "G-XXXXXXXXXX"
 
 ui:
-  theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
+  theme: 'dark' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"

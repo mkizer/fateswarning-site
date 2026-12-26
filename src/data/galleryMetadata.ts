@@ -22,37 +22,29 @@ export interface ProcessedGalleryImageMeta {
 }
 
 /**
- * Gallery image metadata registry keyed by filename (e.g. '2025_01.jpg', '2021_01.png', etc.).
+ * Gallery image metadata registry keyed by filename (e.g. '2020_01_ldgn.jpg', '2018_01_band.jpg').
  * Up to three optional credit entries (each containing name and url) can be specified.
- * The year is always extracted from the filename pattern (e.g. `YYYY_NN`).
+ * The year is automatically extracted from the leading YYYY filename pattern.
  */
 export const galleryMetadata: Record<string, GalleryImageMeta> = {
-  '2025_01.jpg': {
-    credit1: { name: 'Jeremy Saffer', url: 'https://jeremysaffer.com/' },
-    description: 'Tuesday The Sky - Indoor Enthusiast promotional photo',
+  '2020_01_ldgn.jpg': {
+    credit1: { name: 'Patrick Atkins', url: 'https://www.patrickatkins.co.uk/' },
+    description: 'Fates Warning — Long Day Good Night album cover artwork (2020)',
   },
-  '2021_01.png': {
-    credit1: { name: 'Jeremy Saffer', url: 'https://jeremysaffer.com/' },
-    description: 'Tuesday The Sky - The Blurred Horizon promotional portrait',
-  },
-  '2017_02.jpg': {
-    credit1: { name: 'Markus Wiedenmann', url: 'https://www.instagram.com/markus.wiedenmann.photography/' },
-    description: 'Jim Matheos (Fates Warning) Haarlem 2017',
-  },
-  '2017_01.jpg': {
-    credit1: { name: 'Lindsay Matheos', url: '' },
-    description: 'Tuesday The Sky - Drift promotional portrait',
+  '2018_01_band.jpg': {
+    credit1: { name: 'Stephanie Cabral', url: '' },
+    description:
+      'Fates Warning promotional band portrait — Jim Matheos, Ray Alder, Joey Vera, Bobby Jarzombek, and Mike Abdow',
   },
 };
 
 export function getGalleryImageMeta(filename: string): ProcessedGalleryImageMeta {
   const custom = galleryMetadata[filename] || {};
 
-  // Parse YYYY from filename pattern like 2025_01.jpg
+  // Parse YYYY from filename pattern like 2020_01_ldgn.jpg
   const match = filename.match(/^(\d{4})/i) || filename.match(/(\d{4})_\d+/i);
   const year = match ? match[1] : '';
 
-  // Process up to three optional credit entries
   const rawCredits = [custom.credit1, custom.credit2, custom.credit3];
   const credits: ProcessedCredit[] = [];
 

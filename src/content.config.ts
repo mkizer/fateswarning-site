@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
-import { glob } from 'astro/loaders';
+import { glob, file } from 'astro/loaders';
 
 const metadataDefinition = () =>
   z
@@ -66,6 +66,45 @@ const postCollection = defineCollection({
   }),
 });
 
+const tourUpcomingCollection = defineCollection({
+  loader: file('src/data/tour/upcoming.json'),
+  schema: z.object({
+    id: z.string(),
+    date: z.string(), // ISO YYYY-MM-DD
+    city: z.string(),
+    region: z.string().optional(),
+    country: z.string(),
+    venue: z.string(),
+    tourOrFestival: z.string().optional(),
+    ticketUrl: z.string().optional(),
+    vipUrl: z.string().optional(),
+    status: z.enum(['scheduled', 'sold-out', 'postponed', 'cancelled']).default('scheduled'),
+    supportActs: z.array(z.string()).optional(),
+    notes: z.string().optional(),
+    isSample: z.boolean().optional(),
+  }),
+});
+
+const tourHistoryCollection = defineCollection({
+  loader: file('src/data/tour/history.json'),
+  schema: z.object({
+    id: z.string(),
+    date: z.string(), // ISO YYYY-MM-DD (or YYYY-MM / YYYY for partial archival records)
+    year: z.number().int(),
+    era: z.string(),
+    city: z.string(),
+    region: z.string().optional(),
+    country: z.string(),
+    venue: z.string(),
+    tourName: z.string().optional(),
+    supportActs: z.array(z.string()).optional(),
+    notes: z.string().optional(),
+    isSample: z.boolean().optional(),
+  }),
+});
+
 export const collections = {
   post: postCollection,
+  tourUpcoming: tourUpcomingCollection,
+  tourHistory: tourHistoryCollection,
 };

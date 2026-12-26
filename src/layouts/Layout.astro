@@ -1,6 +1,7 @@
 ---
 import '~/assets/styles/tailwind.css';
 
+import { getImage } from 'astro:assets';
 import { I18N } from 'astrowind:config';
 
 import CommonMeta from '~/components/common/CommonMeta.astro';
@@ -11,6 +12,7 @@ import Metadata from '~/components/common/Metadata.astro';
 import SiteVerification from '~/components/common/SiteVerification.astro';
 import Analytics from '~/components/common/Analytics.astro';
 import BasicScripts from '~/components/common/BasicScripts.astro';
+import siteBgSource from '~/assets/images/LDGN_cover_art_only.png';
 
 // Comment the line below to disable View Transitions
 import { ClientRouter } from 'astro:transitions';
@@ -23,6 +25,13 @@ export interface Props {
 
 const { metadata = {} } = Astro.props;
 const { language, textDirection } = I18N;
+
+const optimizedSiteBg = await getImage({
+  src: siteBgSource,
+  width: 1920,
+  format: 'webp',
+  quality: 75,
+});
 ---
 
 <!doctype html>
@@ -36,14 +45,24 @@ const { language, textDirection } = I18N;
     <SiteVerification />
     <Analytics />
 
-    <link rel="preconnect" href="https://images.unsplash.com" />
-
     <!-- Comment the line below to disable View Transitions -->
     <ClientRouter fallback="swap" />
   </head>
 
-  <body class="antialiased text-default bg-page tracking-tight">
-    <slot />
+  <body class="antialiased text-default bg-page tracking-tight relative min-h-screen">
+    <!-- Fixed LDGN site background artwork with theme-aware WCAG readability scrim -->
+    <div class="fixed inset-0 -z-20 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+      <div
+        class="absolute inset-0 bg-cover bg-center bg-no-repeat scale-[1.01]"
+        style={`background-image: url('${optimizedSiteBg.src}');`}
+      >
+      </div>
+      <div class="absolute inset-0 bg-[#f7f3ea]/88 dark:bg-[#120d0b]/84 transition-colors duration-300"></div>
+    </div>
+
+    <div class="relative z-0 flex flex-col min-h-screen">
+      <slot />
+    </div>
 
     <BasicScripts />
   </body>

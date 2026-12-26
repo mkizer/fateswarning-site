@@ -8,13 +8,13 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import YouTubeEmbed from '~/components/common/YouTubeEmbed.astro';
 
 const metadata = {
-  title: 'Tuesday The Sky',
+  title: 'Fates Warning',
   ignoreTitleTemplate: true,
 };
 ---
 
 <Layout metadata={metadata}>
-  <!-- Content Widget **************** -->
+  <!-- Band Portrait & Introduction **************** -->
 
   <Content
     isAfterContent
@@ -22,57 +22,67 @@ const metadata = {
     isReversed
     items={[
       {
-        title: 'Indoor Enthusiast is the third record from Tuesday the Sky',
+        title: 'Progressive Metal Pioneers Since 1982',
         description:
-          'An  instrumental-driven project formed by guitarist/composer Jim Matheos (Fates Warning, OSI, North Sea Echoes). With 11 songs of pure Matheos playing and passion, it features Dutch drummer Dennis Leeflang on three tracks. Tuesday the Sky has been described as a "beautifully weird solo project" by Sonic Perspectives, while Dead Rhetoric dubbed it a "kaleidoscope of atmospheric songs."',
+          'Formed in Connecticut by guitarist and principal songwriter Jim Matheos, Fates Warning helped define progressive metal across four decades of acclaimed studio albums, intricate arrangements, and unforgettable live performances.',
+        icon: 'tabler:music',
+      },
+      {
+        title: 'Long Day Good Night',
+        description:
+          'The band’s thirteenth studio album features 13 diverse tracks ranging from atmospheric acoustic passages to blistering progressive metal epics, showcasing the lineup of Ray Alder, Jim Matheos, Joey Vera, and Bobby Jarzombek.',
+        icon: 'tabler:disc',
       },
     ]}
     image={{
-      src: '~/assets/images/IndoorEnthusiast_cover.png',
-      alt: 'Tuesday The Sky - Indoor Enthusiast',
-      caption: 'Artwork by Simon Ward',
+      src: '~/assets/images/band20182.jpg',
+      alt: 'Fates Warning band portrait',
+      caption: 'Photo by Stephanie Cabral',
       captionJustification: 'right',
     }}
   >
     <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2 font-heading">Tuesday The Sky</h3>
-      <p class="text-muted dark:text-slate-400">The instrumental and ambient music project by Jim Matheos</p>
+      <h1 class="text-3xl font-bold tracking-tight text-[#1c130e] dark:text-[#f6f0e4] sm:text-4xl mb-2 font-heading">
+        Fates Warning
+      </h1>
+      <p class="text-muted">Official Website — News, Discography, Tour Archive, Videos & Media</p>
     </Fragment>
 
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-slate-100 dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-[#f7f3ea]/75 dark:bg-[#18110e]/75"></div>
     </Fragment>
   </Content>
 
   <!-- Note Widget ******************* -->
 
-  <Note title="Indoor Enthusiast" description="~ the new album from Tuesday The Sky" />
+  <Note title="Long Day Good Night" description=" — the thirteenth studio album from Fates Warning" />
 
-  <!-- Content Widget **************** -->
+  <!-- Album Spotlight & Featured Videos **************** -->
 
   <Content
     isAfterContent
     isBeforeContent
     image={{
-      src: '~/assets/images/IndoorEnthusiast_back.png',
-      alt: 'Indoor Enthusiast (back cover)',
-      caption: 'Indoor Enthusiast (back cover)',
+      src: '~/assets/images/c_ldgn.jpg',
+      alt: 'Fates Warning — Long Day Good Night album cover',
+      caption: 'Long Day Good Night (2020) | Artwork by Patrick Atkins',
       captionJustification: 'center',
     }}
   >
     <Fragment slot="content">
-      <h4 class="text-xl font-bold mb-3 dark:text-white">Featured Videos</h4>
-      <YouTubeEmbed
-        id="fIJgt9gdNak"
-        title="The Nearest Exit May Be Behind You (Official Video)"
-        class="w-full max-w-[560px]"
-      />
-      <br />
-      <YouTubeEmbed id="cqol-jxZYsE" title="Indoor Enthusiast (FULL ALBUM)" class="w-full max-w-[560px]" />
+      <h2 class="text-2xl font-bold mb-4 text-[#1c130e] dark:text-[#f6f0e4] font-heading">Featured Videos</h2>
+      <div class="space-y-5">
+        <YouTubeEmbed id="tUPJXrMV4W0" title="Fates Warning - Scars (Official Video)" class="w-full max-w-[560px]" />
+        <YouTubeEmbed
+          id="H1aAkjEDpBc"
+          title="Fates Warning - Begin Again (Official Video)"
+          class="w-full max-w-[560px]"
+        />
+      </div>
     </Fragment>
 
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-slate-100 dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-[#f7f3ea]/75 dark:bg-[#18110e]/75"></div>
     </Fragment>
   </Content>
 
@@ -81,15 +91,15 @@ const metadata = {
   <BlogLatestPosts
     isBeforeContent
     title="Latest News"
-    information={`The latest news, announcements, and updates from Tuesday The Sky.`}
+    information="The latest news, announcements, and updates from Fates Warning."
   />
 
   <!-- CallToAction Widget *********** -->
 
   <CallToAction
     image={{
-      src: '~/assets/images/IndoorEnthusiast_cover.png',
-      alt: 'Indoor Enthusiast',
+      src: '~/assets/images/c_ldgn.jpg',
+      alt: 'Fates Warning — Long Day Good Night',
       width: 300,
       height: 300,
     }}
@@ -97,17 +107,22 @@ const metadata = {
     actions={[
       {
         variant: 'primary',
-        text: 'Listen / Watch',
-        href: 'https://www.youtube.com/watch?v=cqol-jxZYsE',
+        text: 'Order via Metal Blade',
+        href: 'https://www.metalblade.com/fateswarning/',
         target: '_blank',
         icon: 'tabler:external-link',
+      },
+      {
+        variant: 'secondary',
+        text: 'Explore Music',
+        href: '/music',
       },
     ]}
   >
     <Fragment slot="title">
-      <span class="sm:whitespace-nowrap">"Indoor Enthusiast"</span>
+      <span class="sm:whitespace-nowrap">"Long Day Good Night"</span>
     </Fragment>
 
-    <Fragment slot="subtitle">New album available now</Fragment>
+    <Fragment slot="subtitle">Available now on CD, Vinyl, and Digital platforms via Metal Blade Records</Fragment>
   </CallToAction>
 </Layout>

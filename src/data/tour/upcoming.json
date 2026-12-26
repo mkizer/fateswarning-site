@@ -1,0 +1,28 @@
+[
+  {
+    "id": "sample-upcoming-01",
+    "date": "2027-05-14",
+    "city": "Hartford",
+    "region": "CT",
+    "country": "USA",
+    "venue": "Sample Venue — Placeholder Listing",
+    "tourOrFestival": "Sample Upcoming Date (Replace When Announced)",
+    "ticketUrl": "",
+    "status": "scheduled",
+    "supportActs": ["Special Guests TBA"],
+    "notes": "Placeholder entry demonstrating the upcoming tour dates layout. Clear this array when no dates are scheduled.",
+    "isSample": true
+  },
+  {
+    "id": "sample-upcoming-02",
+    "date": "2027-06-18",
+    "city": "Athens",
+    "country": "Greece",
+    "venue": "Sample European Festival / Club",
+    "tourOrFestival": "Sample Upcoming Date (Replace When Announced)",
+    "ticketUrl": "",
+    "status": "scheduled",
+    "notes": "Placeholder entry demonstrating international venue formatting.",
+    "isSample": true
+  }
+]
