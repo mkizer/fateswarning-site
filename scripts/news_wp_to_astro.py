@@ -137,14 +137,22 @@ class AstroMdxConverter(MarkdownConverter):
         href = (el.get('href') or '').strip()
         if not href:
             return text
+
+        # Preserve trailing line breaks outside the link tag so MDX never sees a blank line inside <a>...</a>
+        leading_ws = text[: len(text) - len(text.lstrip())]
+        trailing_ws = text[len(text.rstrip()) :]
+        inner = re.sub(r'\s*\n+\s*', ' ', text.strip())
+        if not inner:
+            return text
+
         target = el.get('target')
         parsed = urlparse(href)
         is_external = parsed.scheme in ('http', 'https') and not is_same_domain(parsed.netloc, self.base_domain)
 
         if target == '_blank' or is_external:
             safe_href = escape_jsx_attr(href)
-            return f'<a href="{safe_href}" target="_blank" rel="noopener noreferrer">{text}</a>'
-        return f'[{text}]({href})'
+            return f'{leading_ws}<a href="{safe_href}" target="_blank" rel="noopener noreferrer">{inner}</a>{trailing_ws}'
+        return f'{leading_ws}[{inner}]({href}){trailing_ws}'
 
 
 def download_image_if_needed(
