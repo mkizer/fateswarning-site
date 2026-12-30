@@ -1,0 +1,19 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import ComingSoon from '~/components/common/ComingSoon.astro';
+
+const metadata = {
+  title: 'Fan Club',
+  description: 'Fates Warning Fan Club — coming soon.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText tagline="Fates Warning" title="Fan Club" />
+  <ComingSoon
+    title="Fan Club"
+    icon="tabler:users-group"
+    description="Fates Warning Fan Club details and community information will be posted here soon."
+  />
+</Layout>

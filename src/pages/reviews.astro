@@ -1,0 +1,19 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import ComingSoon from '~/components/common/ComingSoon.astro';
+
+const metadata = {
+  title: 'Reviews',
+  description: 'Fates Warning album and live reviews archive — coming soon.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText tagline="Fates Warning" title="Reviews" />
+  <ComingSoon
+    title="Reviews"
+    icon="tabler:stars"
+    description="The Fates Warning album and concert reviews archive is being migrated and will be available here soon."
+  />
+</Layout>

@@ -1,0 +1,36 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getHomePermalink } from '~/utils/permalinks';
+
+export interface Props {
+  title: string;
+  description?: string;
+  icon?: string;
+}
+
+const {
+  title,
+  description = 'This section is currently being prepared and will be populated soon. Check back for updates.',
+  icon = 'tabler:clock-hour-4',
+} = Astro.props;
+---
+
+<section class="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
+  <div class="rounded-xl border border-slate-300 dark:border-slate-700 bg-surface/95 p-8 sm:p-12 text-center shadow-lg">
+    <div
+      class="w-14 h-14 mx-auto mb-5 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary"
+    >
+      <Icon name={icon} class="w-7 h-7" />
+    </div>
+    <p class="text-xs font-bold uppercase tracking-widest text-accent mb-2">Coming Soon</p>
+    <h2 class="text-2xl sm:text-3xl font-bold font-heading text-[#1c130e] dark:text-[#f6f0e4]">
+      {title} — Coming Soon
+    </h2>
+    <p class="mt-4 text-base text-muted max-w-xl mx-auto leading-relaxed">
+      {description}
+    </p>
+    <div class="mt-8">
+      <a href={getHomePermalink()} class="btn btn-primary">Back to Homepage</a>
+    </div>
+  </div>
+</section>

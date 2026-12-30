@@ -1,0 +1,19 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import ComingSoon from '~/components/common/ComingSoon.astro';
+
+const metadata = {
+  title: 'Tablature',
+  description: 'Fates Warning guitar and bass tablature — coming soon.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText tagline="Fates Warning" title="Tablature" />
+  <ComingSoon
+    title="Tablature"
+    icon="tabler:music"
+    description="Fates Warning guitar and bass tablature resources will be added to this page soon."
+  />
+</Layout>

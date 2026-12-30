@@ -1,5 +1,24 @@
 import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
 
+const moreLinks = [
+  {
+    text: 'Interviews',
+    href: getPermalink('/interviews'),
+  },
+  {
+    text: 'Reviews',
+    href: getPermalink('/reviews'),
+  },
+  {
+    text: 'Tablature',
+    href: getPermalink('/tablature'),
+  },
+  {
+    text: 'Fan Club',
+    href: getPermalink('/fan-club'),
+  },
+];
+
 export const headerData = {
   links: [
     {
@@ -25,6 +44,10 @@ export const headerData = {
     {
       text: 'Images',
       href: getPermalink('/images'),
+    },
+    {
+      text: 'More...',
+      links: moreLinks,
     },
     {
       text: 'Contact',
@@ -53,6 +76,10 @@ export const footerData = {
         { text: 'Images', href: getPermalink('/images') },
         { text: 'Contact', href: getPermalink('/contact') },
       ],
+    },
+    {
+      title: 'More',
+      links: moreLinks,
     },
   ],
   secondaryLinks: [
