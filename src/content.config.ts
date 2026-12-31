@@ -73,6 +73,11 @@ const interviewCollection = defineCollection({
   schema: postSchema,
 });
 
+const reviewCollection = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/data/reviews' }),
+  schema: postSchema,
+});
+
 const tourUpcomingCollection = defineCollection({
   loader: file('src/data/tour/upcoming.json'),
   schema: z.object({
@@ -113,6 +118,7 @@ const tourHistoryCollection = defineCollection({
 export const collections = {
   post: postCollection,
   interviews: interviewCollection,
+  reviews: reviewCollection,
   tourUpcoming: tourUpcomingCollection,
   tourHistory: tourHistoryCollection,
 };

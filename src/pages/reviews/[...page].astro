@@ -1,0 +1,47 @@
+---
+import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
+
+import Layout from '~/layouts/PageLayout.astro';
+import BlogList from '~/components/blog/List.astro';
+import Headline from '~/components/blog/Headline.astro';
+import Pagination from '~/components/blog/Pagination.astro';
+import ReviewFilterBar from '~/components/reviews/ReviewFilterBar.astro';
+
+import { getStaticPathsReviewList, getReviewFilterData } from '~/utils/reviews';
+
+export const prerender = true;
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return await getStaticPathsReviewList({ paginate });
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props as Props;
+const currentPage = page.currentPage ?? 1;
+const { releases, years, items } = await getReviewFilterData();
+
+const metadata = {
+  title: `Reviews${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  description: 'Archive of Fates Warning album and live release reviews.',
+  robots: {
+    index: currentPage === 1,
+    follow: true,
+  },
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="px-6 sm:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
+    <Headline subtitle="Archive of Fates Warning reviews"> Reviews </Headline>
+
+    <ReviewFilterBar releases={releases} years={years} items={items} totalCount={items.length} />
+
+    <div id="reviews-default-list">
+      <BlogList posts={page.data} showTaxonomyLinks={false} />
+      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} prevText="Newer reviews" nextText="Older reviews" />
+    </div>
+
+    <div id="reviews-filtered-list" class="hidden" aria-live="polite"></div>
+  </section>
+</Layout>
