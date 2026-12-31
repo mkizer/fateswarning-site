@@ -1,0 +1,58 @@
+---
+import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
+import merge from 'lodash.merge';
+import type { ImageMetadata } from 'astro';
+import { Icon } from 'astro-icon/components';
+
+import Layout from '~/layouts/PageLayout.astro';
+import SinglePost from '~/components/blog/SinglePost.astro';
+import Button from '~/components/ui/Button.astro';
+
+import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { getStaticPathsInterviewPost } from '~/utils/interviews';
+import { findImage } from '~/utils/images';
+import type { MetaData } from '~/types';
+
+export const prerender = true;
+
+export const getStaticPaths = (async () => {
+  return await getStaticPathsInterviewPost();
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { interview } = Astro.props as Props;
+
+const url = getCanonical(getPermalink(interview.permalink, 'post'));
+const image = (await findImage(interview.image)) as ImageMetadata | string | undefined;
+
+const metadata = merge(
+  {
+    title: interview.title,
+    description: interview.excerpt,
+    robots: {
+      index: true,
+      follow: true,
+    },
+    openGraph: {
+      type: 'article',
+      ...(image
+        ? { images: [{ url: image, width: (image as ImageMetadata)?.width, height: (image as ImageMetadata)?.height }] }
+        : {}),
+    },
+  },
+  { ...(interview?.metadata ? { ...interview.metadata, canonical: interview.metadata?.canonical || url } : {}) }
+) as MetaData;
+---
+
+<Layout metadata={metadata}>
+  <SinglePost post={{ ...interview, image: image }} url={url} showTaxonomyLinks={false}>
+    {interview.Content && <interview.Content />}
+  </SinglePost>
+  <div class="mx-auto px-6 sm:px-6 max-w-3xl pt-8 md:pt-4 pb-12 md:pb-20">
+    <Button variant="tertiary" class="px-3 md:px-3" href={getPermalink('/interviews')}>
+      <Icon name="tabler:chevron-left" class="w-5 h-5 mr-1 -ml-1.5 rtl:-mr-1.5 rtl:ml-1" />
+      Back to Interviews
+    </Button>
+  </div>
+</Layout>

@@ -1,0 +1,43 @@
+---
+import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
+
+import Layout from '~/layouts/PageLayout.astro';
+import BlogList from '~/components/blog/List.astro';
+import Headline from '~/components/blog/Headline.astro';
+import Pagination from '~/components/blog/Pagination.astro';
+
+import { getStaticPathsInterviewList } from '~/utils/interviews';
+
+export const prerender = true;
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return await getStaticPathsInterviewList({ paginate });
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props as Props;
+const currentPage = page.currentPage ?? 1;
+
+const metadata = {
+  title: `Interviews${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  description: 'Archive of Fates Warning interviews',
+  robots: {
+    index: currentPage === 1,
+    follow: true,
+  },
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="px-6 sm:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
+    <Headline subtitle="Archive of Fates Warning interviews"> Interviews </Headline>
+    <BlogList posts={page.data} showTaxonomyLinks={false} />
+    <Pagination
+      prevUrl={page.url.prev}
+      nextUrl={page.url.next}
+      prevText="Newer interviews"
+      nextText="Older interviews"
+    />
+  </section>
+</Layout>
