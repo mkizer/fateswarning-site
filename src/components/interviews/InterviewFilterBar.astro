@@ -1,0 +1,224 @@
+---
+import type { InterviewFilterOption, InterviewIndexItem } from '~/utils/interviews';
+
+export interface Props {
+  years: InterviewFilterOption[];
+  members: InterviewFilterOption[];
+  items: InterviewIndexItem[];
+  totalCount: number;
+}
+
+const { years, members, items, totalCount } = Astro.props;
+---
+
+<div
+  class="rounded-xl border border-slate-300 dark:border-slate-700 bg-surface/95 p-4 sm:p-5 mb-10 shadow-sm"
+  data-interview-filters-root
+>
+  <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+    <div class="sm:col-span-5">
+      <label
+        for="interview-member-filter"
+        class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5"
+      >
+        Band Member
+      </label>
+      <select
+        id="interview-member-filter"
+        class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-page text-default px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+      >
+        <option value="">All Band Members ({totalCount})</option>
+        {members.map((m) => <option value={m.value}>{m.label}</option>)}
+      </select>
+    </div>
+
+    <div class="sm:col-span-5">
+      <label for="interview-year-filter" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+        Year
+      </label>
+      <select
+        id="interview-year-filter"
+        class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-page text-default px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+      >
+        <option value="">All Years ({years.length})</option>
+        {years.map((y) => <option value={y.value}>{y.label}</option>)}
+      </select>
+    </div>
+
+    <div class="sm:col-span-2">
+      <button
+        id="interview-filter-reset"
+        type="button"
+        class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-page hover:bg-slate-200 dark:hover:bg-slate-800 text-default px-3 py-2 text-sm font-medium transition-colors cursor-pointer"
+      >
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <p id="interview-filter-status" class="mt-3 text-xs text-muted hidden" aria-live="polite"></p>
+</div>
+
+<script is:inline id="interviews-filter-index" type="application/json" set:html={JSON.stringify(items)} />
+
+<script>
+  interface InterviewIndexItem {
+    title: string;
+    excerpt: string;
+    href: string;
+    dateFormatted: string;
+    dateIso: string;
+    year: string;
+    author: string;
+    category: string;
+    members: string[];
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function initInterviewFilters() {
+    const root = document.querySelector('[data-interview-filters-root]');
+    if (!root || root.getAttribute('data-initialized') === 'true') return;
+    root.setAttribute('data-initialized', 'true');
+
+    const memberSelect = document.getElementById('interview-member-filter') as HTMLSelectElement | null;
+    const yearSelect = document.getElementById('interview-year-filter') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('interview-filter-reset') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('interview-filter-status');
+    const defaultSection = document.getElementById('interviews-default-list');
+    const filteredSection = document.getElementById('interviews-filtered-list');
+    const indexScript = document.getElementById('interviews-filter-index');
+
+    if (!memberSelect || !yearSelect || !defaultSection || !filteredSection || !indexScript) return;
+
+    let allItems: InterviewIndexItem[] = [];
+    try {
+      allItems = JSON.parse(indexScript.textContent || '[]');
+    } catch {
+      allItems = [];
+    }
+
+    const renderFiltered = (updateUrl: boolean) => {
+      const selectedMember = memberSelect.value;
+      const selectedYear = yearSelect.value;
+      const isActive = Boolean(selectedMember || selectedYear);
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (selectedMember) url.searchParams.set('member', selectedMember);
+        else url.searchParams.delete('member');
+        if (selectedYear) url.searchParams.set('year', selectedYear);
+        else url.searchParams.delete('year');
+        window.history.replaceState({}, '', url.toString());
+      }
+
+      if (!isActive) {
+        defaultSection.classList.remove('hidden');
+        filteredSection.classList.add('hidden');
+        filteredSection.innerHTML = '';
+        if (statusEl) {
+          statusEl.classList.add('hidden');
+          statusEl.textContent = '';
+        }
+        return;
+      }
+
+      const matches = allItems.filter((item) => {
+        const okMember = !selectedMember || item.members.includes(selectedMember);
+        const okYear = !selectedYear || item.year === selectedYear;
+        return okMember && okYear;
+      });
+
+      defaultSection.classList.add('hidden');
+      filteredSection.classList.remove('hidden');
+
+      if (statusEl) {
+        const parts: string[] = [];
+        if (selectedMember) parts.push(`Band Member: ${selectedMember}`);
+        if (selectedYear) parts.push(`Year: ${selectedYear}`);
+        statusEl.innerHTML = `Showing <strong class="text-default">${matches.length}</strong> of <strong class="text-default">${allItems.length}</strong> interviews (${escapeHtml(parts.join(' · '))})`;
+        statusEl.classList.remove('hidden');
+      }
+
+      if (matches.length === 0) {
+        filteredSection.innerHTML = `
+          <div class="rounded-xl border border-slate-300 dark:border-slate-700 bg-surface/95 p-8 text-center">
+            <p class="text-lg font-semibold text-default">No interviews match the selected filters.</p>
+            <p class="mt-1 text-sm text-muted">Try clearing one of the filters or clicking Reset.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const listHtml = matches
+        .map((item) => {
+          const memberBadges =
+            item.members.length > 0
+              ? `<div class="mt-3 flex flex-wrap gap-1.5">${item.members
+                  .map(
+                    (m) =>
+                      `<span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25">${escapeHtml(m)}</span>`
+                  )
+                  .join('')}</div>`
+              : '';
+
+          return `
+            <li class="mb-12 md:mb-16">
+              <article class="max-w-md mx-auto md:max-w-none">
+                <header>
+                  <div class="mb-1 text-sm text-muted">
+                    <time datetime="${escapeHtml(item.dateIso)}">${escapeHtml(item.dateFormatted)}</time>
+                    ${item.author ? ` · <span>${escapeHtml(item.author)}</span>` : ''}
+                    ${item.category ? ` · <span>${escapeHtml(item.category)}</span>` : ''}
+                  </div>
+                  <h2 class="text-xl sm:text-2xl font-bold leading-tight mb-2 font-heading dark:text-slate-300">
+                    <a class="inline-block hover:text-primary transition ease-in duration-200" href="${escapeHtml(item.href)}">
+                      ${escapeHtml(item.title)}
+                    </a>
+                  </h2>
+                </header>
+                ${item.excerpt ? `<p class="text-muted dark:text-slate-400 text-lg">${escapeHtml(item.excerpt)}</p>` : ''}
+                ${memberBadges}
+              </article>
+            </li>
+          `;
+        })
+        .join('');
+
+      filteredSection.innerHTML = `<ul>${listHtml}</ul>`;
+    };
+
+    // Hydrate from URL query params if present
+    const params = new URLSearchParams(window.location.search);
+    const paramMember = params.get('member') || '';
+    const paramYear = params.get('year') || '';
+    if (paramMember && Array.from(memberSelect.options).some((o) => o.value === paramMember)) {
+      memberSelect.value = paramMember;
+    }
+    if (paramYear && Array.from(yearSelect.options).some((o) => o.value === paramYear)) {
+      yearSelect.value = paramYear;
+    }
+
+    memberSelect.addEventListener('change', () => renderFiltered(true));
+    yearSelect.addEventListener('change', () => renderFiltered(true));
+    resetBtn?.addEventListener('click', () => {
+      memberSelect.value = '';
+      yearSelect.value = '';
+      renderFiltered(true);
+    });
+
+    if (memberSelect.value || yearSelect.value) {
+      renderFiltered(false);
+    }
+  }
+
+  initInterviewFilters();
+  document.addEventListener('astro:after-swap', initInterviewFilters);
+</script>
