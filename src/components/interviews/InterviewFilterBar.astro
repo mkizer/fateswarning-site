@@ -159,9 +159,10 @@ const { years, members, items, totalCount } = Astro.props;
 
       const listHtml = matches
         .map((item) => {
+          const namedMembers = item.members.filter((m) => m !== 'Other');
           const memberBadges =
-            item.members.length > 0
-              ? `<div class="mt-3 flex flex-wrap gap-1.5">${item.members
+            namedMembers.length > 0
+              ? `<div class="mt-3 flex flex-wrap gap-1.5">${namedMembers
                   .map(
                     (m) =>
                       `<span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25">${escapeHtml(m)}</span>`

@@ -181,13 +181,20 @@ export const getInterviewFilterData = async (): Promise<{
   const yearCounts = new Map<string, number>();
   const memberCounts = new Map<string, number>();
 
+  let otherCount = 0;
+
   const items: InterviewIndexItem[] = interviews.map((interview) => {
     const year = String(interview.publishDate.getUTCFullYear());
-    const members = extractInterviewMembers(interview.title, interview.excerpt || '');
+    const matchedMembers = extractInterviewMembers(interview.title, interview.excerpt || '');
+    const members = matchedMembers.length > 0 ? matchedMembers : ['Other'];
 
     yearCounts.set(year, (yearCounts.get(year) ?? 0) + 1);
-    for (const member of members) {
-      memberCounts.set(member, (memberCounts.get(member) ?? 0) + 1);
+    if (matchedMembers.length > 0) {
+      for (const member of matchedMembers) {
+        memberCounts.set(member, (memberCounts.get(member) ?? 0) + 1);
+      }
+    } else {
+      otherCount += 1;
     }
 
     return {
@@ -210,6 +217,10 @@ export const getInterviewFilterData = async (): Promise<{
   const members: InterviewFilterOption[] = Array.from(memberCounts.entries())
     .sort(([, a], [, b]) => b - a)
     .map(([name, count]) => ({ value: name, label: `${name} (${count})`, count }));
+
+  if (otherCount > 0) {
+    members.push({ value: 'Other', label: `Other (${otherCount})`, count: otherCount });
+  }
 
   return { years, members, items };
 };
