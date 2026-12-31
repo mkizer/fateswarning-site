@@ -1,0 +1,175 @@
+---
+import type { NewsFilterOption, NewsIndexItem } from '~/utils/blog';
+
+export interface Props {
+  years: NewsFilterOption[];
+  items: NewsIndexItem[];
+  totalCount: number;
+}
+
+const { years, items, totalCount } = Astro.props;
+---
+
+<div
+  class="rounded-xl border border-slate-300 dark:border-slate-700 bg-surface/95 p-4 sm:p-5 mb-10 shadow-sm"
+  data-news-filters-root
+>
+  <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+    <div class="sm:col-span-9">
+      <label for="news-year-filter" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+        Year
+      </label>
+      <select
+        id="news-year-filter"
+        class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-page text-default px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+      >
+        <option value="">All Years ({totalCount} posts)</option>
+        {years.map((y) => <option value={y.value}>{y.label}</option>)}
+      </select>
+    </div>
+
+    <div class="sm:col-span-3">
+      <button
+        id="news-filter-reset"
+        type="button"
+        class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-page hover:bg-slate-200 dark:hover:bg-slate-800 text-default px-3 py-2 text-sm font-medium transition-colors cursor-pointer"
+      >
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <p id="news-filter-status" class="mt-3 text-xs text-muted hidden" aria-live="polite"></p>
+</div>
+
+<script is:inline id="news-filter-index" type="application/json" set:html={JSON.stringify(items)} />
+
+<script>
+  interface NewsIndexItem {
+    title: string;
+    excerpt: string;
+    href: string;
+    dateFormatted: string;
+    dateIso: string;
+    year: string;
+    author: string;
+    category: string;
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function initNewsFilters() {
+    const root = document.querySelector('[data-news-filters-root]');
+    if (!root || root.getAttribute('data-initialized') === 'true') return;
+    root.setAttribute('data-initialized', 'true');
+
+    const yearSelect = document.getElementById('news-year-filter') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('news-filter-reset') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('news-filter-status');
+    const defaultSection = document.getElementById('news-default-list');
+    const filteredSection = document.getElementById('news-filtered-list');
+    const indexScript = document.getElementById('news-filter-index');
+
+    if (!yearSelect || !defaultSection || !filteredSection || !indexScript) return;
+
+    let allItems: NewsIndexItem[] = [];
+    try {
+      allItems = JSON.parse(indexScript.textContent || '[]');
+    } catch {
+      allItems = [];
+    }
+
+    const renderFiltered = (updateUrl: boolean) => {
+      const selectedYear = yearSelect.value;
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (selectedYear) url.searchParams.set('year', selectedYear);
+        else url.searchParams.delete('year');
+        window.history.replaceState({}, '', url.toString());
+      }
+
+      if (!selectedYear) {
+        defaultSection.classList.remove('hidden');
+        filteredSection.classList.add('hidden');
+        filteredSection.innerHTML = '';
+        if (statusEl) {
+          statusEl.classList.add('hidden');
+          statusEl.textContent = '';
+        }
+        return;
+      }
+
+      const matches = allItems.filter((item) => item.year === selectedYear);
+
+      defaultSection.classList.add('hidden');
+      filteredSection.classList.remove('hidden');
+
+      if (statusEl) {
+        statusEl.innerHTML = `Showing <strong class="text-default">${matches.length}</strong> of <strong class="text-default">${allItems.length}</strong> news posts (Year: ${escapeHtml(selectedYear)})`;
+        statusEl.classList.remove('hidden');
+      }
+
+      if (matches.length === 0) {
+        filteredSection.innerHTML = `
+          <div class="rounded-xl border border-slate-300 dark:border-slate-700 bg-surface/95 p-8 text-center">
+            <p class="text-lg font-semibold text-default">No news posts found for ${escapeHtml(selectedYear)}.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const listHtml = matches
+        .map(
+          (item) => `
+            <li class="mb-12 md:mb-16">
+              <article class="max-w-md mx-auto md:max-w-none">
+                <header>
+                  <div class="mb-1 text-sm text-muted">
+                    <time datetime="${escapeHtml(item.dateIso)}">${escapeHtml(item.dateFormatted)}</time>
+                    ${item.author ? ` · <span>${escapeHtml(item.author)}</span>` : ''}
+                    ${item.category ? ` · <span>${escapeHtml(item.category)}</span>` : ''}
+                  </div>
+                  <h2 class="text-xl sm:text-2xl font-bold leading-tight mb-2 font-heading dark:text-slate-300">
+                    <a class="inline-block hover:text-primary transition ease-in duration-200" href="${escapeHtml(item.href)}">
+                      ${escapeHtml(item.title)}
+                    </a>
+                  </h2>
+                </header>
+                ${item.excerpt ? `<p class="text-muted dark:text-slate-400 text-lg">${escapeHtml(item.excerpt)}</p>` : ''}
+              </article>
+            </li>
+          `
+        )
+        .join('');
+
+      filteredSection.innerHTML = `<ul>${listHtml}</ul>`;
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const paramYear = params.get('year') || '';
+    if (paramYear && Array.from(yearSelect.options).some((o) => o.value === paramYear)) {
+      yearSelect.value = paramYear;
+    }
+
+    yearSelect.addEventListener('change', () => renderFiltered(true));
+    resetBtn?.addEventListener('click', () => {
+      yearSelect.value = '';
+      renderFiltered(true);
+    });
+
+    if (yearSelect.value) {
+      renderFiltered(false);
+    }
+  }
+
+  initNewsFilters();
+  document.addEventListener('astro:after-swap', initNewsFilters);
+</script>

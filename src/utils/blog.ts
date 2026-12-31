@@ -3,7 +3,33 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import type { Post, Taxonomy } from '~/types';
 import { APP_BLOG } from 'astrowind:config';
-import { cleanSlug, trimSlash, BLOG_BASE, POST_PERMALINK_PATTERN, CATEGORY_BASE, TAG_BASE } from './permalinks';
+import {
+  cleanSlug,
+  trimSlash,
+  BLOG_BASE,
+  POST_PERMALINK_PATTERN,
+  CATEGORY_BASE,
+  TAG_BASE,
+  getPermalink,
+} from './permalinks';
+import { getFormattedDate } from './utils';
+
+export interface NewsIndexItem {
+  title: string;
+  excerpt: string;
+  href: string;
+  dateFormatted: string;
+  dateIso: string;
+  year: string;
+  author: string;
+  category: string;
+}
+
+export interface NewsFilterOption {
+  value: string;
+  label: string;
+  count: number;
+}
 
 const generatePermalink = async ({
   id,
@@ -135,6 +161,36 @@ export const fetchPosts = async (): Promise<Array<Post>> => {
   }
 
   return _posts;
+};
+
+export const getNewsFilterData = async (): Promise<{
+  years: NewsFilterOption[];
+  items: NewsIndexItem[];
+}> => {
+  const posts = await fetchPosts();
+  const yearCounts = new Map<string, number>();
+
+  const items: NewsIndexItem[] = posts.map((post) => {
+    const year = String(post.publishDate.getUTCFullYear());
+    yearCounts.set(year, (yearCounts.get(year) ?? 0) + 1);
+
+    return {
+      title: post.title,
+      excerpt: post.excerpt || '',
+      href: getPermalink(post.permalink, 'post'),
+      dateFormatted: getFormattedDate(post.publishDate),
+      dateIso: post.publishDate.toISOString(),
+      year,
+      author: post.author ? post.author.replaceAll('-', ' ') : '',
+      category: post.category?.title || 'News',
+    };
+  });
+
+  const years: NewsFilterOption[] = Array.from(yearCounts.entries())
+    .sort(([a], [b]) => b.localeCompare(a))
+    .map(([year, count]) => ({ value: year, label: `${year} (${count})`, count }));
+
+  return { years, items };
 };
 
 /** */
